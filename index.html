@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora de Taxa Basal</title>
+</head>
+
+<body style="font-family: Arial; text-align: center; margin-top: 50px;">
+
+<h1>Calculadora de Taxa Basal</h1>
+
+<input type="text" id="nome" placeholder="Nome"><br><br>
+<input type="number" id="idade" placeholder="Idade"><br><br>
+<input type="number" id="peso" placeholder="Peso (kg)"><br><br>
+<input type="number" id="altura" placeholder="Altura (cm)"><br><br>
+
+<select id="sexo">
+  <option value="M">Homem</option>
+  <option value="F">Mulher</option>
+</select><br><br>
+
+<button onclick="calcular()">Calcular</button>
+
+<h2 id="resultado"></h2>
+
+<script>
+function calcular() {
+    let nome = document.getElementById("nome").value;
+    let idade = parseFloat(document.getElementById("idade").value);
+    let peso = parseFloat(document.getElementById("peso").value);
+    let altura = parseFloat(document.getElementById("altura").value);
+    let sexo = document.getElementById("sexo").value;
+
+    let kcal;
+
+    if (sexo === "M") {
+        kcal = 66.5 + 13.5 * peso + 5.0 * altura - 6.75 * idade;
+    } else {
+        kcal = 655.1 + 9.56 * peso + 1.85 * altura - 4.68 * idade;
+    }
+
+    document.getElementById("resultado").innerText =
+        `Olá ${nome}! Sua taxa basal é ${kcal.toFixed(2)} kcal/dia`;
+}
+</script>
+
+</body>
+</html>
